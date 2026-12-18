@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** RALAMBOTRIMO Mirindra Princy (ETU3927, A) et RANDRIAMBOLA Itiela (ETU3877, B)
-**Groupe / classe :**
+**Binôme :** RALAMBOTRIMO Mirindra Princy (ETU3927) et RANDRIAMBOLA Itiela (ETU3877)
+**Groupe / classe : P18/A**
 
 ## Répartition du travail
 
