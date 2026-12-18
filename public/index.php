@@ -130,9 +130,103 @@ Flight::route('POST /devis', function (): void {
 
     page([
         'saisie' => $d,
-        'resultat' => ['lignes' => $lignes, 'detail' => $detail],
+        'resultat' => ['lignes' => $lignes, 'detail' => $detail, 'reservable' => true],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $d = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+    $transactionOuverte = false;
+
+    try {
+        // SQLite verrouille l'écriture avant tout contrôle de disponibilité.
+        $db->exec('BEGIN IMMEDIATE');
+        $transactionOuverte = true;
+
+        $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+        $stmt->execute([':id' => $d['id_bungalow']]);
+        $bungalow = $stmt->fetch() ?: null;
+
+        $validateur = new ValidateurDemande();
+        $erreurs = $validateur->valider($d, $jour, $bungalow);
+        $nuits = [];
+        if ($erreurs === []) {
+            $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+            if (!(new Disponibilite($db))->estDisponible($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+                $erreurs[] = 'Le bungalow est indisponible sur ces dates.';
+            }
+            $erreurSejourMin = Tarif::validerSejourMinimal($nuits);
+            if ($erreurSejourMin !== null) {
+                $erreurs[] = $erreurSejourMin;
+            }
+        }
+
+        if ($erreurs !== []) {
+            $db->exec('ROLLBACK');
+            $transactionOuverte = false;
+            page(['saisie' => $d, 'resultat' => ['erreurs' => $erreurs]]);
+            return;
+        }
+
+        $sousTotal = 0;
+        foreach ($nuits as $nuit) {
+            $sousTotal += Tarif::prixNuit($nuit, (int) $bungalow['prix_base']);
+        }
+
+        $pourcentageDuree = Tarif::remiseLongueDuree(count($nuits));
+        $hauteSaison = false;
+        foreach ($nuits as $nuit) {
+            if (Tarif::estHauteSaison($nuit)) {
+                $hauteSaison = true;
+                break;
+            }
+        }
+        $stmt = $db->prepare("SELECT COUNT(*) FROM reservation
+            WHERE statut = 'CONFIRMEE' AND depart <= :jour AND LOWER(TRIM(email)) = LOWER(TRIM(:email))");
+        $stmt->execute([':jour' => $jour, ':email' => $d['email']]);
+        $sejoursTermines = (int) $stmt->fetchColumn();
+        $pourcentageFidelite = $hauteSaison ? 0 : Tarif::remiseFidelite($sejoursTermines);
+        [, $pourcentageRemise] = Tarif::remiseRetenue($pourcentageDuree, $pourcentageFidelite);
+
+        $net = $sousTotal - Tarif::montantRemise($sousTotal, $pourcentageRemise);
+        $taxe = 2000 * $d['adultes'] * min(count($nuits), 7);
+        $joursAvantArrivee = Dates::ecartJours($jour, $d['arrivee']);
+        $acompte = Tarif::acompte($net, $joursAvantArrivee);
+
+        $insert = $db->prepare("INSERT INTO reservation
+            (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, statut, net, taxe, verse, cree_le)
+            VALUES (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes, :enfants, 'CONFIRMEE', :net, :taxe, :verse, :cree_le)");
+        $insert->execute([
+            ':id_bungalow' => $d['id_bungalow'],
+            ':nom_client' => $d['nom_client'],
+            ':email' => $d['email'],
+            ':arrivee' => $d['arrivee'],
+            ':depart' => $d['depart'],
+            ':adultes' => $d['adultes'],
+            ':enfants' => $d['enfants'],
+            ':net' => $net,
+            ':taxe' => $taxe,
+            ':verse' => $acompte,
+            ':cree_le' => $jour,
+        ]);
+
+        $db->exec('COMMIT');
+        $transactionOuverte = false;
+    } catch (Throwable $e) {
+        if ($transactionOuverte) {
+            $db->exec('ROLLBACK');
+        }
+        page([
+            'saisie' => $d,
+            'message' => ['type' => 'erreur', 'texte' => 'La réservation n’a pas pu être enregistrée. Réessayez.'],
+        ]);
+        return;
+    }
+
+    page(['saisie' => $d, 'message' => ['type' => 'ok', 'texte' => 'Réservation confirmée.']]);
 });
 
 Flight::route('POST /annuler/@id', function (string $id): void {
