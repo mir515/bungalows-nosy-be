@@ -110,4 +110,15 @@ final class Tarif
     {
         return intdiv($sousTotal * $pourcentage + 50, 100);
     }
+
+    /** Acompte R12 : net entier à moins de 7 jours, sinon 30 % au millier supérieur. */
+    public static function acompte(int $net, int $joursAvantArrivee): int
+    {
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        $acompteArrondi = intdiv($net * 30 + 99999, 100000) * 1000;
+        return min($net, $acompteArrondi);
+    }
 }

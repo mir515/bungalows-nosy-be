@@ -113,6 +113,8 @@ Flight::route('POST /devis', function (): void {
     $net = $sousTotal - $montantRemise;
     $taxe = 2000 * $d['adultes'] * min(count($nuits), 7);
     $total = $net + $taxe;
+    $joursAvantArrivee = Dates::ecartJours($jour, $d['arrivee']);
+    $acompte = Tarif::acompte($net, $joursAvantArrivee);
     $lignes = [
         ['Nombre de nuits', (string) count($nuits)],
         ['Sous-total', $sousTotal],
@@ -120,6 +122,7 @@ Flight::route('POST /devis', function (): void {
         ['Net après remise', $net],
         ['Taxe de séjour (à payer sur place)', $taxe],
         ['Total (net + taxe)', $total],
+        ['Acompte à payer en ligne', $acompte],
     ];
 
     page([

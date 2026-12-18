@@ -21,7 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 14h06 | 2 | Ajout de la remise de longue durée (R8) | `af8a3d1` | Séjours de 6 nuits : 0 % ; 7 nuits : 10 % ; 14 nuits : 15 % | |
 | 2 | 18/12 14h12 | 2 | Ajout de la remise de fidélité (R9) |`93e3d44` | Cas à vérifier : 2 séjours terminés → 5 % ; 5 → 8 % ; haute saison → remise de fidélité non applicable ; courriel comparé sans casse ni espaces autour (non exécutés) | |
 | 3 | 18/12 14h19 | 2 | Application des remises non cumulables (R10) | `e272318` | Cas à vérifier : la remise la plus forte est retenue ; en cas d'égalité, la remise de durée est choisie ; remise arrondie à l'ariary, puis net affiché (non exécutés) | |
-| 4 | 18/12 14h28 | 2 | Calcul de la taxe de séjour (R11) | ``| Cas à vérifier : 2 adultes × 3 nuits → 12 000 Ar ; enfants exonérés ; 8 nuits → taxe plafonnée à 7 nuits (non exécutés) | |
+| 4 | 18/12 14h28 | 2 | Calcul de la taxe de séjour (R11) | `0394689` | Cas à vérifier : 2 adultes × 3 nuits → 12 000 Ar ; enfants exonérés ; 8 nuits → taxe plafonnée à 7 nuits | |
+| 5 | 18/12 14h32 | 2 | Calcul de l'acompte (R12) | `` | Cas à vérifier : arrivée dans 6 jours → net entier ; dans 7 jours → 30 % arrondi au millier supérieur, hors taxe | |
 
 ## Relectures croisées
 
