@@ -13,13 +13,7 @@ use Bungalows\ValidateurDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-/**
- * Affiche la page. Variables transmises à la vue (toutes facultatives) :
- *   saisie    : tableau des champs du formulaire, pour les réafficher
- *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
- *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
- */
+
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -30,6 +24,7 @@ function page(array $extra = []): void
         'saisie' => [],
         'resultat' => null,
         'message' => null,
+        'recherche' => null,
     ]);
 }
 
@@ -161,6 +156,37 @@ Flight::route('POST /annuler/@id', function (string $id): void {
         $fmt($det['reste_du'])
     );
     page(['message' => ['type' => 'ok', 'texte' => $texte]]);
+});
+
+Flight::route('POST /prochaine-arrivee', function (): void {
+    $data = Flight::request()->data;
+    $idBungalow = (int) $data->id_bungalow;
+    $nbNuits = max(1, (int) $data->nuits);
+    $debut = trim((string) $data->debut);
+    if ($debut === '') {
+        $debut = jourDuFormulaire();
+    }
+
+    $db = Base::ouvrir();
+    $stmt = $db->prepare('SELECT id FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $idBungalow]);
+    $existe = $stmt->fetch() !== false;
+
+    $arriveeLibre = null;
+    if ($existe && Dates::lire($debut) !== null) {
+        $arriveeLibre = (new Disponibilite($db))->prochaineArriveeLibre($idBungalow, $nbNuits, $debut);
+    }
+
+    page([
+        'recherche' => [
+            'id_bungalow' => $idBungalow,
+            'nuits' => $nbNuits,
+            'debut' => $debut,
+            'arrivee' => $arriveeLibre,
+            'depart' => $arriveeLibre !== null ? Dates::ajouter($arriveeLibre, $nbNuits) : null,
+            'executee' => true,
+        ],
+    ]);
 });
 
 //   POST /reserver       enregistre la réservation
