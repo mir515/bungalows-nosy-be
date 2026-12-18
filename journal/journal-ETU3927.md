@@ -22,7 +22,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 12h03 | 1 | sejour (R4) | `03dd889` | 0 adulte / 1 enfant → refus ; 10 février → 13 mars 2027 (31 nuits) → refus| |
 | 3 | 18/12 13h31 | 2 | Ajout des pourcentage pour les saisons(R5) | `d3e751b` | 2027-07-14 → 2027-07-16 : en moyenne saison (120 %)| |
 | 4 | 18/12 13h43 | 2 | Majoration Week-end (R6) | `d5fa270` | le bungalow Vanille , la nuit du vendredi 16 juillet 2027 (haute saison et week-end) | |
-| 5 | 18/12 14h15 | 2 | Séjour minimal (R7) | `94ddbb3` | Vanille 24→27 dec 2027 : refus ; 14→16 juil 2027 : refus ; 20→23 dec 2027 : accepte |
+| 5 | 18/12 14h15 | 2 | Séjour minimal (R7) | `94ddbb3` | Vanille 24→27 dec 2027 : refus ; 14→16 juil 2027 : refus ; 20→23 dec 2027 : accepte | |
+| 6 | 18/12 15h00 | 3 | Pénalité d'annulation (R13) | `6b45444` | 2026-12-27 (14 j avant) → 0 % : pénalité 0 Ar, remboursement 137 000 Ar, reste dû 0 Ar | |
+| 7 | 18/12 15h15 | 3 | Haute saison (R14) | `e898104` | éjour Vanille du 10 au 15 août 2027 (arrivée en haute saison) : 0 % de pénalité à 28 jours (13 juillet), 70 % à 13 jours et 4 jours (28 juillet et 6 août : 1 020 600 Ar), 100 % à 3 jours (7 août : 1 458 000 Ar). Arrivée le 14 juillet (saison moyenne) annulée 13 jours avant : 30 % (seuils non doublés) | |
+
+  
+2027-01-03 (7 j avant) → 30 % : pénalité 136 800 Ar, remboursement 200 Ar, reste dû 0 Ar
 
 ## Relectures croisées
 
@@ -30,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `6729417` | Requête SQL `UNION ALL` OK, bien penser aux tests sur les périodes de fermeture (`Vanille`) |  |
 | 2 | | | |
 | 3 | | | |
 
@@ -39,5 +44,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | f15dd73 |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | 5bdf9e7 |
 | 3 | `niveau-3` | |

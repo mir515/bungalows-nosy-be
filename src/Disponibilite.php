@@ -70,4 +70,26 @@ final class Disponibilite
         $stmt->execute($params);
         return (int) $stmt->fetchColumn();
     }
+
+    
+    public function prochaineArriveeLibre(
+        int $idBungalow,
+        int $nbNuits,
+        string $dateDebut,
+        int $horizonJours = 365
+    ): ?string {
+        if ($nbNuits < 1 || Dates::lire($dateDebut) === null) {
+            return null;
+        }
+
+        for ($i = 0; $i <= $horizonJours; $i++) {
+            $arrivee = Dates::ajouter($dateDebut, $i);
+            $depart = Dates::ajouter($arrivee, $nbNuits);
+            if ($this->estDisponible($idBungalow, $arrivee, $depart)) {
+                return $arrivee;
+            }
+        }
+
+        return null;
+    }
 }
