@@ -19,7 +19,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | 18/12 11h37| 1 | controle date (R1) | `361c609` | Vanille 30/02/2027 : refus ; 10→10/02 : refus ; Ylang 10→12/12/2026 : refus ; 18→19/12/2026 : accepté | |
 | 1 | 18/12 11h47 | 1 | Contrôle de capacité (R3) | `90afadc` | Ylang (2 places), 2 adultes / 1 enfant (3 places nécessaires) → refus (Capacité dépassée) ; Vanille (4 places), 2 adultes / 4 enfants (4 places nécessaires) → accepté | |
-| 2 | 18/12 12h03 | 1 | sejour (R4) | 03dd889 | 0 adulte / 1 enfant → refus ; 10 février → 13 mars 2027 (31 nuits) → refus| |
+| 2 | 18/12 12h03 | 1 | sejour (R4) | `03dd889` | 0 adulte / 1 enfant → refus ; 10 février → 13 mars 2027 (31 nuits) → refus| |
+| 3 | 18/12 13h31 | 2 | Ajout des pourcentage pour les saisons(R5) | `d3e751b` | 2027-07-14 → 2027-07-16 : en moyenne saison (120 %)| |
+| 4 | 18/12 13h43 | 2 | Majoration Week-end (R6) | `d5fa270` | le bungalow Vanille , la nuit du vendredi 16 juillet 2027 (haute saison et week-end) | |
+| 5 | 18/12 14h15 | 2 | Séjour minimal (R7) | `94ddbb3` | Vanille 24→27 dec 2027 : refus ; 14→16 juil 2027 : refus ; 20→23 dec 2027 : accepte |
 
 ## Relectures croisées
 
@@ -35,6 +38,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | f15dd73 |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
