@@ -5,7 +5,9 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Tarif;
 use Bungalows\ValidateurDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -81,8 +83,15 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+    $lignes = [['Nombre de nuits', (string) count($nuits)]];
+    foreach ($nuits as $nuit) {
+        $lignes[] = ["Saison ($nuit)", Tarif::libelleSaison($nuit)];
+    }
+
     page([
         'saisie' => $d,
+        'resultat' => ['lignes' => $lignes],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });
