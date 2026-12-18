@@ -60,8 +60,13 @@ Flight::route('POST /devis', function (): void {
     $d = demande();
     $jour = jourDuFormulaire();
 
+    $db = Base::ouvrir();
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $d['id_bungalow']]);
+    $bungalow = $stmt->fetch() ?: null;
+
     $validateur = new ValidateurDemande();
-    $erreurs = $validateur->validerDates($d['arrivee'], $d['depart'], $jour);
+    $erreurs = $validateur->valider($d, $jour, $bungalow);
 
     if ($erreurs !== []) {
         page(['saisie' => $d, 'resultat' => ['erreurs' => $erreurs]]);

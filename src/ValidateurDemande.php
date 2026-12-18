@@ -9,10 +9,7 @@ namespace Bungalows;
 final class ValidateurDemande
 {
     /**
-     * R1 : vérifie que les dates sont de vraies dates au format AAAA-MM-JJ,
-     * que l'arrivée n'est pas dans le passé par rapport à $jour (jour même permis),
-     * et que le départ est strictement après l'arrivée.
-     *
+    
      * @return string[] Liste des messages d'erreur (vide si valide)
      */
     public function validerDates(string $arrivee, string $depart, string $jour): array
@@ -39,6 +36,49 @@ final class ValidateurDemande
         }
         if ($depart <= $arrivee) {
             $erreurs[] = "La date de départ doit être strictement après la date d'arrivée.";
+        }
+
+        return $erreurs;
+    }
+
+    
+    public function validerCapacite(int $adultes, int $enfants, int $capacite): ?string
+    {
+        $placesNecessaires = $adultes + intdiv(max(0, $enfants) + 1, 2);
+        if ($placesNecessaires > $capacite) {
+            return "Capacité dépassée ($placesNecessaires places nécessaires pour $capacite disponibles).";
+        }
+        return null;
+    }
+
+    /**
+   
+     * @param array{arrivee:string, depart:string, adultes:int, enfants:int} $demande
+     * @param array{capacite:int}|null $bungalow
+     * @return string[]
+     */
+    public function valider(array $demande, string $jour, ?array $bungalow): array
+    {
+        $erreursDates = $this->validerDates($demande['arrivee'], $demande['depart'], $jour);
+
+        if (
+            Dates::lire($demande['arrivee']) === null
+            || Dates::lire($demande['depart']) === null
+            || Dates::lire($jour) === null
+        ) {
+            return $erreursDates;
+        }
+
+        $erreurs = $erreursDates;
+
+        if ($bungalow === null) {
+            $erreurs[] = "Bungalow inexistant.";
+            return $erreurs;
+        }
+
+        $erreurCapacite = $this->validerCapacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite']);
+        if ($erreurCapacite !== null) {
+            $erreurs[] = $erreurCapacite;
         }
 
         return $erreurs;
