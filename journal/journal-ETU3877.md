@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 14h19 | 2 | Application des remises non cumulables (R10) | `e272318` | Cas à vérifier : la remise la plus forte est retenue ; en cas d'égalité, la remise de durée est choisie ; remise arrondie à l'ariary, puis net affiché (non exécutés) | |
 | 4 | 18/12 14h28 | 2 | Calcul de la taxe de séjour (R11) | `0394689` | Cas à vérifier : 2 adultes × 3 nuits → 12 000 Ar ; enfants exonérés ; 8 nuits → taxe plafonnée à 7 nuits | |
 | 5 | 18/12 14h32 | 2 | Calcul de l'acompte (R12) | `e9871b3` | Cas à vérifier : arrivée dans 6 jours → net entier ; dans 7 jours → 30 % arrondi au millier supérieur, hors taxe | |
+| 6 | 18/12 15h13 | 3 | Réservation atomique avec verrou SQLite (R15) | `a045827` | Cas à vérifier : disponibilité contrôlée puis réservation insérée sous `BEGIN IMMEDIATE` ; deux demandes simultanées pour les mêmes dates ne peuvent pas toutes deux réussir | |
 
 ## Relectures croisées
 
