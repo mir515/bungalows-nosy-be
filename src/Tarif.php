@@ -73,6 +73,62 @@ final class Tarif
         return intdiv($numerateur + 5000, 10000);
     }
 
+    /** Pourcentage de remise applicable selon la durée du séjour. */
+    public static function remiseLongueDuree(int $nombreNuits): int
+    {
+        if ($nombreNuits >= 14) {
+            return 15;
+        }
+        if ($nombreNuits >= 7) {
+            return 10;
+        }
+        return 0;
+    }
+
+    /** Pourcentage de fidélité selon le nombre de séjours terminés. */
+    public static function remiseFidelite(int $sejoursTermines): int
+    {
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+        if ($sejoursTermines >= 2) {
+            return 5;
+        }
+        return 0;
+    }
+
+    /**
+     * Choisit la remise la plus forte. À pourcentage égal, la durée est prioritaire.
+     * Retourne [type, pourcentage].
+     */
+    public static function remiseRetenue(int $pourcentageDuree, int $pourcentageFidelite): array
+    {
+        if ($pourcentageDuree >= $pourcentageFidelite && $pourcentageDuree > 0) {
+            return ['longue durée', $pourcentageDuree];
+        }
+        if ($pourcentageFidelite > 0) {
+            return ['fidélité', $pourcentageFidelite];
+        }
+        return ['aucune', 0];
+    }
+
+    /** Remise en ariary, arrondie à l'ariary le plus proche (0,5 vers le haut). */
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
+
+    /** Acompte R12 : net entier à moins de 7 jours, sinon 30 % au millier supérieur. */
+    public static function acompte(int $net, int $joursAvantArrivee): int
+    {
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        $acompteArrondi = intdiv($net * 30 + 99999, 100000) * 1000;
+        return min($net, $acompteArrondi);
+    }
+
     /**
      * @param string[] $nuits
      */
