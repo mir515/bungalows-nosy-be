@@ -111,11 +111,15 @@ Flight::route('POST /devis', function (): void {
     [$typeRemise, $pourcentageRemise] = Tarif::remiseRetenue($pourcentageDuree, $pourcentageFidelite);
     $montantRemise = Tarif::montantRemise($sousTotal, $pourcentageRemise);
     $net = $sousTotal - $montantRemise;
+    $taxe = 2000 * $d['adultes'] * min(count($nuits), 7);
+    $total = $net + $taxe;
     $lignes = [
         ['Nombre de nuits', (string) count($nuits)],
         ['Sous-total', $sousTotal],
         ['Remise retenue — ' . $typeRemise . ' (' . $pourcentageRemise . ' %)', $montantRemise],
         ['Net après remise', $net],
+        ['Taxe de séjour (à payer sur place)', $taxe],
+        ['Total (net + taxe)', $total],
     ];
 
     page([
