@@ -36,6 +36,6 @@ Vanille 2→4 mars 2027 (pendant la fermeture 01→08 mars) → refus| |
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | f15dd73 |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
