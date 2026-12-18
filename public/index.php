@@ -108,21 +108,14 @@ Flight::route('POST /devis', function (): void {
     $sejoursTermines = (int) $stmt->fetchColumn();
     $pourcentageFidelite = $hauteSaison ? 0 : Tarif::remiseFidelite($sejoursTermines);
 
-    // Les remises ne se cumulent pas : en cas d'égalité, la durée est retenue.
-    $typeRemise = 'aucune';
-    $pourcentageRemise = 0;
-    if ($pourcentageDuree >= $pourcentageFidelite && $pourcentageDuree > 0) {
-        $typeRemise = 'longue durée';
-        $pourcentageRemise = $pourcentageDuree;
-    } elseif ($pourcentageFidelite > 0) {
-        $typeRemise = 'fidélité';
-        $pourcentageRemise = $pourcentageFidelite;
-    }
+    [$typeRemise, $pourcentageRemise] = Tarif::remiseRetenue($pourcentageDuree, $pourcentageFidelite);
     $montantRemise = Tarif::montantRemise($sousTotal, $pourcentageRemise);
+    $net = $sousTotal - $montantRemise;
     $lignes = [
         ['Nombre de nuits', (string) count($nuits)],
         ['Sous-total', $sousTotal],
         ['Remise retenue — ' . $typeRemise . ' (' . $pourcentageRemise . ' %)', $montantRemise],
+        ['Net après remise', $net],
     ];
 
     page([

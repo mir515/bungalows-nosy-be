@@ -90,6 +90,21 @@ final class Tarif
         return 0;
     }
 
+    /**
+     * Choisit la remise la plus forte. À pourcentage égal, la durée est prioritaire.
+     * Retourne [type, pourcentage].
+     */
+    public static function remiseRetenue(int $pourcentageDuree, int $pourcentageFidelite): array
+    {
+        if ($pourcentageDuree >= $pourcentageFidelite && $pourcentageDuree > 0) {
+            return ['longue durée', $pourcentageDuree];
+        }
+        if ($pourcentageFidelite > 0) {
+            return ['fidélité', $pourcentageFidelite];
+        }
+        return ['aucune', 0];
+    }
+
     /** Remise en ariary, arrondie à l'ariary le plus proche (0,5 vers le haut). */
     public static function montantRemise(int $sousTotal, int $pourcentage): int
     {
