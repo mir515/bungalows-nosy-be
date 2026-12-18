@@ -14,6 +14,13 @@ final class Tarif
     public const WEEKEND_MAJORATION = 120;
     public const SEMAINE_NORMAL = 100;
 
+    private const FETES_DEBUT = '12-24';
+    private const FETES_FIN = '01-01';
+
+    public const SEJOUR_MIN_FETES = 5;
+    public const SEJOUR_MIN_HAUTE_SAISON = 3;
+    public const SEJOUR_MIN_DEFAUT = 1;
+
  
     public static function coefficientSaison(string $nuit): int
     {
@@ -120,5 +127,37 @@ final class Tarif
 
         $acompteArrondi = intdiv($net * 30 + 99999, 100000) * 1000;
         return min($net, $acompteArrondi);
+    }
+
+    /**
+     * @param string[] $nuits
+     */
+    public static function sejourMinimal(array $nuits): int
+    {
+        $minimum = self::SEJOUR_MIN_DEFAUT;
+        foreach ($nuits as $nuit) {
+            $mmjj = substr($nuit, 5, 5);
+            if ($mmjj >= self::FETES_DEBUT || $mmjj <= self::FETES_FIN) {
+                return self::SEJOUR_MIN_FETES;
+            }
+            if (self::estHauteSaison($nuit)) {
+                $minimum = self::SEJOUR_MIN_HAUTE_SAISON;
+            }
+        }
+        return $minimum;
+    }
+
+    /**
+     *
+     * @param string[] $nuits
+     */
+    public static function validerSejourMinimal(array $nuits): ?string
+    {
+        $minimum = self::sejourMinimal($nuits);
+        $nbNuits = count($nuits);
+        if ($nbNuits < $minimum) {
+            return "Séjour minimal non respecté : $minimum nuits minimum pour ces dates ($nbNuits demandée(s)).";
+        }
+        return null;
     }
 }
