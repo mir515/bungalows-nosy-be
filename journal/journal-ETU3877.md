@@ -17,10 +17,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 13h00| 1 | Disponiblite (R2) | `6729417` | Ylang 14→16 jan 2027, 13→15 jan 2027, 12→16 jan 2027 → refus  ; Ylang 16→18 jan 2027 (arrivée le jour d'un départ) → accepté ; 
-Vanille 2→4 mars 2027 (pendant la fermeture 01→08 mars) → refus| |
-| 1 | 18/12 14h06 | 2 | Ajout de la remise de longue durée (R8) | | Séjours de 6 nuits : 0 % ; 7 nuits : 10 % ; 14 nuits : 15 % | |
-| 2 | | | | | | |
+| 0 | 13h00| 1 | Disponiblite (R2) | `6729417` | Ylang 14→16 jan 2027, 13→15 jan 2027, 12→16 jan 2027 → refus  ; Ylang 16→18 jan 2027 (arrivée le jour d'un départ) → accepté | |
+| 1 | 18/12 14h06 | 2 | Ajout de la remise de longue durée (R8) | `af8a3d1` | Séjours de 6 nuits : 0 % ; 7 nuits : 10 % ; 14 nuits : 15 % | |
+| 2 | 18/12 14h12 | 2 | Ajout de la remise de fidélité (R9) | | Cas à vérifier : 2 séjours terminés → 5 % ; 5 → 8 % ; haute saison → remise de fidélité non applicable ; courriel comparé sans casse ni espaces autour (non exécutés) | |
 
 ## Relectures croisées
 

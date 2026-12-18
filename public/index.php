@@ -93,12 +93,36 @@ Flight::route('POST /devis', function (): void {
         $sousTotal += $prix;
     }
 
-    $pourcentageRemise = Tarif::remiseLongueDuree(count($nuits));
+    $pourcentageDuree = Tarif::remiseLongueDuree(count($nuits));
+    $hauteSaison = false;
+    foreach ($nuits as $nuit) {
+        if (Tarif::estHauteSaison($nuit)) {
+            $hauteSaison = true;
+            break;
+        }
+    }
+
+    $stmt = $db->prepare("SELECT COUNT(*) FROM reservation
+        WHERE statut = 'CONFIRMEE' AND depart <= :jour AND LOWER(TRIM(email)) = LOWER(TRIM(:email))");
+    $stmt->execute([':jour' => $jour, ':email' => $d['email']]);
+    $sejoursTermines = (int) $stmt->fetchColumn();
+    $pourcentageFidelite = $hauteSaison ? 0 : Tarif::remiseFidelite($sejoursTermines);
+
+    // Les remises ne se cumulent pas : en cas d'égalité, la durée est retenue.
+    $typeRemise = 'aucune';
+    $pourcentageRemise = 0;
+    if ($pourcentageDuree >= $pourcentageFidelite && $pourcentageDuree > 0) {
+        $typeRemise = 'longue durée';
+        $pourcentageRemise = $pourcentageDuree;
+    } elseif ($pourcentageFidelite > 0) {
+        $typeRemise = 'fidélité';
+        $pourcentageRemise = $pourcentageFidelite;
+    }
     $montantRemise = Tarif::montantRemise($sousTotal, $pourcentageRemise);
     $lignes = [
         ['Nombre de nuits', (string) count($nuits)],
         ['Sous-total', $sousTotal],
-        ['Remise de longue durée (' . $pourcentageRemise . ' %)', $montantRemise],
+        ['Remise retenue — ' . $typeRemise . ' (' . $pourcentageRemise . ' %)', $montantRemise],
     ];
 
     page([

@@ -78,6 +78,18 @@ final class Tarif
         return 0;
     }
 
+    /** Pourcentage de fidélité selon le nombre de séjours terminés. */
+    public static function remiseFidelite(int $sejoursTermines): int
+    {
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+        if ($sejoursTermines >= 2) {
+            return 5;
+        }
+        return 0;
+    }
+
     /** Remise en ariary, arrondie à l'ariary le plus proche (0,5 vers le haut). */
     public static function montantRemise(int $sousTotal, int $pourcentage): int
     {
