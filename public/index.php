@@ -71,10 +71,18 @@ Flight::route('POST /devis', function (): void {
     $validateur = new ValidateurDemande();
     $erreurs = $validateur->valider($d, $jour, $bungalow);
 
+    $nuits = [];
     if ($erreurs === []) {
+        $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+
         $dispo = new Disponibilite($db);
         if (!$dispo->estDisponible($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
             $erreurs[] = 'Le bungalow est indisponible sur ces dates.';
+        }
+
+        $erreurSejourMin = Tarif::validerSejourMinimal($nuits);
+        if ($erreurSejourMin !== null) {
+            $erreurs[] = $erreurSejourMin;
         }
     }
 
@@ -83,7 +91,6 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    $nuits = Dates::nuits($d['arrivee'], $d['depart']);
     $prixBase = (int) $bungalow['prix_base'];
     $detail = [];
     $sousTotal = 0;
