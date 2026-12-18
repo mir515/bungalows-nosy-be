@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 12h43| 1 | Disponiblite (R2) | `2ea2038` | Ylang 14→16 jan 2027, 13→15 jan 2027, 12→16 jan 2027 → refus  ; Ylang 16→18 jan 2027 (arrivée le jour d'un départ) → accepté ; 
+| 0 | 13h00| 1 | Disponiblite (R2) | `6729417` | Ylang 14→16 jan 2027, 13→15 jan 2027, 12→16 jan 2027 → refus  ; Ylang 16→18 jan 2027 (arrivée le jour d'un départ) → accepté ; 
 Vanille 2→4 mars 2027 (pendant la fermeture 01→08 mars) → refus| |
 | 1 | | | | | | |
 | 2 | | | | | | |
