@@ -51,8 +51,29 @@ final class ValidateurDemande
         return null;
     }
 
+  
+    public function validerDuree(string $arrivee, string $depart): ?string
+    {
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits > 30) {
+            return "Un séjour dure 30 nuits au plus ($nuits nuits demandées).";
+        }
+        return null;
+    }
+
     /**
-   
+     * R4 : vérifie qu'il y a au moins un adulte.
+     */
+    public function validerAdultes(int $adultes): ?string
+    {
+        if ($adultes < 1) {
+            return "Il faut au moins un adulte.";
+        }
+        return null;
+    }
+
+    /**
+  
      * @param array{arrivee:string, depart:string, adultes:int, enfants:int} $demande
      * @param array{capacite:int}|null $bungalow
      * @return string[]
@@ -70,6 +91,16 @@ final class ValidateurDemande
         }
 
         $erreurs = $erreursDates;
+
+        $erreurDuree = $this->validerDuree($demande['arrivee'], $demande['depart']);
+        if ($erreurDuree !== null) {
+            $erreurs[] = $erreurDuree;
+        }
+
+        $erreurAdultes = $this->validerAdultes($demande['adultes']);
+        if ($erreurAdultes !== null) {
+            $erreurs[] = $erreurAdultes;
+        }
 
         if ($bungalow === null) {
             $erreurs[] = "Bungalow inexistant.";
