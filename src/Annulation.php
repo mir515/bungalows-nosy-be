@@ -17,6 +17,9 @@ final class Annulation
     public const PENALITE_ELEVEE = 70;
     public const PENALITE_TOTALE = 100;
 
+    public const FACTEUR_HORS_HAUTE_SAISON = 1;
+    public const FACTEUR_HAUTE_SAISON = 2;
+
     private const BASE_POURCENTAGE = 100;
     private const DEMI_POURCENTAGE = 50;
 
@@ -89,11 +92,16 @@ final class Annulation
             return ['ok' => false, 'erreur' => "Impossible d'annuler : le séjour est déjà terminé."];
         }
 
+        $facteurSeuils = Tarif::estHauteSaison($reservation['arrivee'])
+            ? self::FACTEUR_HAUTE_SAISON
+            : self::FACTEUR_HORS_HAUTE_SAISON;
+
         $details = self::calculerMontants(
             (int) $reservation['net'],
             (int) $reservation['verse'],
             $reservation['arrivee'],
-            $dateAnnulation
+            $dateAnnulation,
+            $facteurSeuils
         );
 
         $update = $this->db->prepare(
