@@ -11,6 +11,8 @@ final class Tarif
     public const SAISON_HAUTE = 150;
     public const SAISON_MOYENNE = 120;
     public const SAISON_BASSE = 100;
+    public const WEEKEND_MAJORATION = 120;
+    public const SEMAINE_NORMAL = 100;
 
  
     public static function coefficientSaison(string $nuit): int
@@ -42,5 +44,25 @@ final class Tarif
             self::SAISON_MOYENNE => 'moyenne (120 %)',
             default => 'basse (100 %)',
         };
+    }
+
+
+    public static function coefficientWeekend(string $nuit): int
+    {
+        $d = Dates::lire($nuit);
+        if ($d === null) {
+            return self::SEMAINE_NORMAL;
+        }
+        $jourSemaine = (int) $d->format('N');
+        return ($jourSemaine === 5 || $jourSemaine === 6)
+            ? self::WEEKEND_MAJORATION
+            : self::SEMAINE_NORMAL;
+    }
+
+    
+    public static function prixNuit(string $nuit, int $prixBase): int
+    {
+        $numerateur = $prixBase * self::coefficientSaison($nuit) * self::coefficientWeekend($nuit);
+        return intdiv($numerateur + 5000, 10000);
     }
 }

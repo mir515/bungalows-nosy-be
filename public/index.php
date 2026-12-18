@@ -84,14 +84,23 @@ Flight::route('POST /devis', function (): void {
     }
 
     $nuits = Dates::nuits($d['arrivee'], $d['depart']);
-    $lignes = [['Nombre de nuits', (string) count($nuits)]];
+    $prixBase = (int) $bungalow['prix_base'];
+    $detail = [];
+    $sousTotal = 0;
     foreach ($nuits as $nuit) {
-        $lignes[] = ["Saison ($nuit)", Tarif::libelleSaison($nuit)];
+        $prix = Tarif::prixNuit($nuit, $prixBase);
+        $detail[] = [$nuit, $prix];
+        $sousTotal += $prix;
     }
+
+    $lignes = [
+        ['Nombre de nuits', (string) count($nuits)],
+        ['Sous-total', $sousTotal],
+    ];
 
     page([
         'saisie' => $d,
-        'resultat' => ['lignes' => $lignes],
+        'resultat' => ['lignes' => $lignes, 'detail' => $detail],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });
