@@ -65,4 +65,22 @@ final class Tarif
         $numerateur = $prixBase * self::coefficientSaison($nuit) * self::coefficientWeekend($nuit);
         return intdiv($numerateur + 5000, 10000);
     }
+
+    /** Pourcentage de remise applicable selon la durée du séjour. */
+    public static function remiseLongueDuree(int $nombreNuits): int
+    {
+        if ($nombreNuits >= 14) {
+            return 15;
+        }
+        if ($nombreNuits >= 7) {
+            return 10;
+        }
+        return 0;
+    }
+
+    /** Remise en ariary, arrondie à l'ariary le plus proche (0,5 vers le haut). */
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
 }

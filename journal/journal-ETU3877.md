@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | 13h00| 1 | Disponiblite (R2) | `6729417` | Ylang 14→16 jan 2027, 13→15 jan 2027, 12→16 jan 2027 → refus  ; Ylang 16→18 jan 2027 (arrivée le jour d'un départ) → accepté ; 
 Vanille 2→4 mars 2027 (pendant la fermeture 01→08 mars) → refus| |
-| 1 | | | | | | |
+| 1 | 18/12 14h06 | 2 | Ajout de la remise de longue durée (R8) | | Séjours de 6 nuits : 0 % ; 7 nuits : 10 % ; 14 nuits : 15 % | |
 | 2 | | | | | | |
 
 ## Relectures croisées

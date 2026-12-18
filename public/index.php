@@ -93,9 +93,12 @@ Flight::route('POST /devis', function (): void {
         $sousTotal += $prix;
     }
 
+    $pourcentageRemise = Tarif::remiseLongueDuree(count($nuits));
+    $montantRemise = Tarif::montantRemise($sousTotal, $pourcentageRemise);
     $lignes = [
         ['Nombre de nuits', (string) count($nuits)],
         ['Sous-total', $sousTotal],
+        ['Remise de longue durée (' . $pourcentageRemise . ' %)', $montantRemise],
     ];
 
     page([
