@@ -5,9 +5,7 @@ namespace Bungalows;
 
 use PDO;
 
-/**
- * Gestion des annulations de réservation (niveau 3 : R13+).
- */
+
 final class Annulation
 {
     public const SEUIL_GRATUIT_JOURS = 14;
@@ -26,9 +24,7 @@ final class Annulation
     {
     }
 
-    /**
-     * R13 : détermine le pourcentage de pénalité selon le nombre de jours avant l'arrivée.
-     */
+   
     public static function pourcentagePenalite(int $joursAvant, int $facteurSeuils = 1): int
     {
         if ($joursAvant >= self::SEUIL_GRATUIT_JOURS * $facteurSeuils) {
@@ -44,8 +40,7 @@ final class Annulation
     }
 
     /**
-     * R13 : calcule pénalité, remboursement et reste dû (entiers en ariary).
-     *
+    
      * @return array{jours_avant:int, pourcentage:int, penalite:int, remboursement:int, reste_du:int}
      */
     public static function calculerMontants(
@@ -71,8 +66,7 @@ final class Annulation
     }
 
     /**
-     * Annule logiquement une réservation existante.
-     *
+    
      * @return array{ok:bool, erreur?:string, details?:array{jours_avant:int, pourcentage:int, penalite:int, remboursement:int, reste_du:int}}
      */
     public function annuler(int $idReservation, string $dateAnnulation): array
