@@ -31,9 +31,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `03dd889` | Les contrôles de dates, de capacité et de durée sont bien séparés. | |
+| 2 | `94ddbb3` | Les saisons, les week-ends et la durée minimale sont pris en compte dans le tarif. | |
+| 3 | `6b45444` | Les paliers de pénalité et le calcul du remboursement sont clairs. | |
 
 ## Étiquettes de fin de niveau posées par moi
 
