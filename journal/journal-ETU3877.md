@@ -41,4 +41,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|
 | 1 | `niveau-1` | f15dd73 |
 | 2 | `niveau-2` | 5bdf9e7 |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | 0ef5886 |
